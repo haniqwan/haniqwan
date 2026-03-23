@@ -74,6 +74,66 @@
   border-bottom: none;
 }
 
+/* Tasks layout */
+.tasksLayout {
+  display: flex;
+  gap: 24px;
+  margin-top: 24px;
+  align-items: flex-start;
+}
+
+.tasksMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.logbook {
+  width: 260px;
+  flex-shrink: 0;
+  background-color: #F5F0E8;
+  border: 1px solid #d9d0c0;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.logbookHeading {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #7a6f5e;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+
+.logbookList {
+  list-style: none;
+}
+
+.logbookItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e5dece;
+  font-size: 0.9rem;
+}
+
+.logbookItem:last-child {
+  border-bottom: none;
+}
+
+.logbookText {
+  flex: 1;
+  color: #a09070;
+  text-decoration: line-through;
+}
+
+.logbookEmpty {
+  font-size: 0.85rem;
+  color: #b0a890;
+  font-style: italic;
+}
+
 /* Tasks */
 .form {
   display: flex;
