@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ace Tennis Club — upcoming events, calendar, and contact." />
+  <title>Ace Tennis Club</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ─── Admin bar (fixed, always visible) ──────────────────── -->
+<div class="admin-bar">
+  <span id="admin-status" class="admin-status"></span>
+  <!-- Demo password: tennis2026 -->
+  <button id="admin-btn" class="admin-btn" onclick="toggleAdmin()"
+    title="Club admin login — demo password: tennis2026">Admin</button>
+</div>
+
+<!-- ─── Admin login modal ───────────────────────────────────── -->
+<div id="admin-modal" class="modal-overlay hidden">
+  <div class="modal">
+    <h3>Club Admin Login</h3>
+    <p class="modal-sub">Enter the admin password to add, edit, or remove calendar events.</p>
+    <div class="field">
+      <label for="admin-pw">Password</label>
+      <input id="admin-pw" type="password" placeholder="Enter admin password" />
+      <p id="admin-pw-error" class="error-text hidden">Incorrect password — please try again.</p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-primary"   onclick="submitAdminLogin()">Login</button>
+      <button class="btn-secondary" onclick="document.getElementById('admin-modal').classList.add('hidden')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Add / Edit event modal ──────────────────────────────── -->
+<div id="event-modal" class="modal-overlay hidden">
+  <div class="modal">
+    <h3 id="event-modal-title">Add Event</h3>
+    <div class="field">
+      <label for="ev-title">Event Title</label>
+      <input id="ev-title" type="text" name="title" placeholder="e.g. Club Championship" />
+    </div>
+    <div class="field">
+      <label for="ev-date">Date</label>
+      <input id="ev-date" type="date" name="date" />
+    </div>
+    <div class="field">
+      <label for="ev-time">Time</label>
+      <input id="ev-time" type="time" name="time" />
+    </div>
+    <div class="field">
+      <label for="ev-desc">Description</label>
+      <textarea id="ev-desc" name="description" rows="3"
+        placeholder="Brief description of the event…"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-primary"   onclick="submitEventForm()">Save Event</button>
+      <button class="btn-secondary" onclick="closeEventModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  SCROLL CONTAINER                                         -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="scroll-container">
+
+  <!-- ── SECTION 1: HERO ─────────────────────────────────── -->
+  <section id="hero" class="section">
+
+    <!-- Decorative court lines -->
+    <div class="court-lines">
+      <div class="court-line cl-h"></div>
+      <div class="court-line cl-v"></div>
+      <div class="court-line cl-sl"></div>
+      <div class="court-line cl-sr"></div>
+      <div class="court-line cl-bt"></div>
+      <div class="court-line cl-bb"></div>
+    </div>
+
+    <div class="hero-content">
+      <span class="hero-badge">Est. 1978</span>
+      <h1 class="hero-title">Ace Tennis<br>Club</h1>
+      <p class="hero-subtitle">
+        Where every match matters and every member counts.<br>
+        Join us on the court.
+      </p>
+      <button class="hero-cta" onclick="scrollTo('events')">
+        View Upcoming Events
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <polyline points="19 12 12 19 5 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="scroll-hint">
+      <span>Scroll to explore</span>
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 2: ABOUT + CALENDAR ─────────────────────── -->
+  <section id="events" class="section">
+    <div class="events-layout">
+
+      <!-- Left: club info -->
+      <div class="about-col">
+        <div class="about-inner">
+          <span class="section-label">Our Club</span>
+          <h2>A Community Built on the Love of Tennis</h2>
+          <p>
+            Founded in 1978, Ace Tennis Club has been the heart of tennis in our
+            community for over four decades. We welcome players of all ages and skill
+            levels — from first-time beginners to competitive tournament players.
+          </p>
+          <p>
+            Our club runs year-round events, coaching sessions, social tournaments,
+            and junior development programmes. Whether you want to sharpen your game
+            or just enjoy a friendly rally, there's always a place for you here.
+          </p>
+          <div class="club-stats">
+            <div>
+              <span class="stat-num">320+</span>
+              <span class="stat-label">Members</span>
+            </div>
+            <div>
+              <span class="stat-num">8</span>
+              <span class="stat-label">Courts</span>
+            </div>
+            <div>
+              <span class="stat-num">46</span>
+              <span class="stat-label">Years</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: interactive calendar -->
+      <div class="calendar-col">
+        <div class="calendar-wrapper">
+
+          <!-- Month navigation -->
+          <div class="cal-header">
+            <button id="prev-month" class="cal-nav">&#8249;</button>
+            <h3 id="month-year"></h3>
+            <button id="next-month" class="cal-nav">&#8250;</button>
+          </div>
+
+          <!-- Calendar grid (day headers + JS-injected day cells) -->
+          <div id="cal-grid" class="cal-grid">
+            <div class="day-hdr">Mon</div>
+            <div class="day-hdr">Tue</div>
+            <div class="day-hdr">Wed</div>
+            <div class="day-hdr">Thu</div>
+            <div class="day-hdr">Fri</div>
+            <div class="day-hdr">Sat</div>
+            <div class="day-hdr">Sun</div>
+            <!-- day cells injected by app.js -->
+          </div>
+
+          <!-- Selected-day event list -->
+          <div id="event-panel" class="event-panel">
+            <div class="event-placeholder">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <span>Select a date to see events</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 3: CONTACT ───────────────────────────────── -->
+  <section id="contact" class="section">
+    <div class="contact-layout">
+
+      <!-- Left: contact info -->
+      <div class="contact-info">
+        <span class="section-label light">Get In Touch</span>
+        <h2>Contact the Club</h2>
+        <p>
+          Whether you're looking to become a member, book a court, or enquire
+          about upcoming events — we'd love to hear from you.
+        </p>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>123 Court Lane, Greenfield, GF1 2TC</span>
+          </div>
+          <div class="contact-detail">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.64 3.42 2 2 0 0 1 3.62 1.25h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/>
+            </svg>
+            <span>+44 (0)1234 567890</span>
+          </div>
+          <div class="contact-detail">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <span>info@acetennisclub.com</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: contact form -->
+      <div class="contact-form-card">
+        <form class="contact-form" onsubmit="handleContactSubmit(event)">
+          <div class="form-row">
+            <div class="field">
+              <label for="cf-name">Full Name</label>
+              <input id="cf-name" type="text" placeholder="Jane Smith" required />
+            </div>
+            <div class="field">
+              <label for="cf-email">Email Address</label>
+              <input id="cf-email" type="email" placeholder="jane@example.com" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="cf-subject">Subject</label>
+            <select id="cf-subject">
+              <option value="">Select a topic&hellip;</option>
+              <option value="membership">Membership Enquiry</option>
+              <option value="events">Event Information</option>
+              <option value="booking">Court Booking</option>
+              <option value="coaching">Coaching &amp; Training</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" rows="4"
+              placeholder="Tell us how we can help&hellip;" required></textarea>
+          </div>
+          <button type="submit" class="contact-submit">
+            Send Message
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+          <div id="form-success" class="form-success hidden">
+            Message sent! We'll be in touch soon.
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+</div><!-- end .scroll-container -->
+
+<script src="app.js"></script>
+</body>
+</html>
